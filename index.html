@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#08070d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Universo de Zabdi ✦ Mi Chiquita Bella</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#07060b',
+                            900: '#0e0c17',
+                            800: '#171326',
+                            700: '#241d3b',
+                        },
+                        celeste: '#7dd3fc',
+                        amethyst: '#a855f7',
+                        pastelpink: '#f9a8d4',
+                        wine: '#7f1d1d',
+                        winelight: '#be123c',
+                        silver: {
+                            100: '#f8fafc',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        input, textarea, select {
+            user-select: text;
+        }
+
+        body {
+            background-color: #07060b;
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            min-height: 100dvh;
+            margin: 0;
+        }
+
+        /* Fondo de estrellas plateadas y pétalos */
+        #starfield-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Patrón sutil de leopardo nocturno */
+        .leopard-subtle {
+            background-image: radial-gradient(circle at 20% 30%, rgba(168, 85, 247, 0.08) 2px, transparent 3px),
+                              radial-gradient(circle at 75% 65%, rgba(249, 168, 212, 0.07) 3px, transparent 4px),
+                              radial-gradient(circle at 45% 80%, rgba(125, 211, 252, 0.06) 2px, transparent 3px);
+            background-size: 36px 36px;
+        }
+
+        /* Glassmorphism en tonos obsidiana, morado, vino, celeste y plateado */
+        .glass-panel {
+            background: rgba(23, 19, 38, 0.62);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(226, 232, 240, 0.14);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-card-silver {
+            background: linear-gradient(145deg, rgba(226, 232, 240, 0.14) 0%, rgba(23, 19, 38, 0.78) 60%, rgba(127, 29, 29, 0.22) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(226, 232, 240, 0.35);
+            box-shadow: 0 10px 30px rgba(203, 213, 225, 0.08);
+        }
+
+        .glass-card-wine {
+            background: linear-gradient(145deg, rgba(127, 29, 29, 0.42) 0%, rgba(23, 19, 38, 0.82) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(249, 168, 212, 0.32);
+        }
+
+        .glass-card-celeste {
+            background: linear-gradient(145deg, rgba(125, 211, 252, 0.16) 0%, rgba(168, 85, 247, 0.18) 55%, rgba(14, 12, 23, 0.85) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(125, 211, 252, 0.35);
+        }
+
+        .silver-shimmer-text {
+            background: linear-gradient(90deg, #e2e8f0, #7dd3fc, #f9a8d4, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        @keyframes pulseSilver {
+            0%, 100% {
+                box-shadow: 0 0 24px rgba(226, 232, 240, 0.32), inset 0 0 16px rgba(168, 85, 247, 0.25);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 44px rgba(125, 211, 252, 0.55), inset 0 0 24px rgba(249, 168, 212, 0.35);
+                transform: scale(1.03);
+            }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: translateY(10px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-oracle {
+            animation: pulseSilver 3.2s infinite ease-in-out;
+        }
+
+        .animate-float {
+            animation: floatSlow 3.8s infinite ease-in-out;
+        }
+
+        .animate-enter {
+            animation: fadeInScale 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-spin-slow {
+            animation: spinSlow 26s linear infinite;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .app-shell {
+            position: relative;
+            z-index: 10;
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 94px;
+        }
+
+        #drawing-canvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        #star-game-canvas {
+            touch-action: none;
+        }
+
+        .parchment-silver {
+            background: radial-gradient(circle at top right, rgba(125, 211, 252, 0.14), transparent 55%),
+                        radial-gradient(circle at bottom left, rgba(127, 29, 29, 0.25), transparent 60%),
+                        linear-gradient(180deg, rgba(28, 22, 48, 0.94) 0%, rgba(12, 10, 20, 0.97) 100%);
+            border: 1px solid rgba(226, 232, 240, 0.32);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amethyst selection:text-white">
+
+    <!-- Fondo animado de cielo nocturno plateado -->
+    <canvas id="starfield-canvas"></canvas>
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4 w-[90%] max-w-sm">
+        <div class="glass-card-silver px-4 py-2.5 rounded-full flex items-center justify-center gap-2 shadow-2xl">
+            <span id="toast-icon" class="text-base">✦</span>
+            <span id="toast-text" class="text-xs font-medium text-white tracking-wide text-center">Guardado para ti, mi chiquita bella</span>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL DE BIENVENIDA / TERMÓMETRO DE ÁNIMO PARA ZABDI      -->
+    <!-- ========================================================= -->
+    <div id="mood-modal" class="fixed inset-0 z-40 flex items-center justify-center p-4 bg-obsidian-950/92 backdrop-blur-xl transition-opacity duration-500">
+        <div class="w-full max-w-md glass-panel leopard-subtle rounded-3xl p-6 border border-silver-300/25 animate-enter relative overflow-hidden">
+            <div class="absolute -top-16 -right-16 w-44 h-44 bg-amethyst/20 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-44 h-44 bg-celeste/15 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="text-center mb-5">
+                <div class="inline-flex items-center gap-2 text-2xl mb-2 animate-float">
+                    <span>🪷</span><span>🖤</span><span>🎀</span>
+                </div>
+                <p id="dynamic-greeting" class="text-xs uppercase tracking-[0.2em] text-celeste font-semibold mb-1">Hola, mi chiquita bella</p>
+                <h1 class="font-serif text-2xl sm:text-3xl text-white font-bold leading-tight">¿Cómo está tu vibra hoy, Zabdi?</h1>
+                <p class="text-xs text-silver-300 mt-1.5">Elige cómo te sientes y este universo se adaptará solo a ti.</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5">
+                <button onclick="selectMood('aburrida')" class="group flex items-center justify-between p-3.5 rounded-2xl bg-white/5 hover:bg-celeste/15 border border-white/10 hover:border-celeste/50 transition-all active:scale-98 text-left">
+                    <div class="flex items-center gap-3.5">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">🐾</span>
+                        <div>
+                            <div class="font-semibold text-sm text-white">SOS Aburrimiento</div>
+                            <div class="text-[11px] text-silver-300">Dame juegos, retos rápidos, dibujar o curiosidades</div>
+                        </div>
+                    </div>
+                    <span class="text-celeste">→</span>
+                </button>
+
+                <button onclick="selectMood('superestrella')" class="group flex items-center justify-between p-3.5 rounded-2xl bg-white/5 hover:bg-pastelpink/15 border border-white/10 hover:border-pastelpink/50 transition-all active:scale-98 text-left">
+                    <div class="flex items-center gap-3.5">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">🪩</span>
+                        <div>
+                            <div class="font-semibold text-sm text-white">Modo Superestrella</div>
+                            <div class="text-[11px] text-silver-300">Vibra Aitana & Álvaro Díaz, brillando sin pedir permiso</div>
+                        </div>
+                    </div>
+                    <span class="text-pastelpink">→</span>
+                </button>
+
+                <button onclick="selectMood('romantica')" class="group flex items-center justify-between p-3.5 rounded-2xl bg-white/5 hover:bg-winelight/20 border border-white/10 hover:border-pastelpink/40 transition-all active:scale-98 text-left">
+                    <div class="flex items-center gap-3.5">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">🪷</span>
+                        <div>
+                            <div class="font-semibold text-sm text-white">Tierna y Pensándote</div>
+                            <div class="text-[11px] text-silver-300">Cartas bonitas, lirios, orquídeas y sentirnos cerquita</div>
+                        </div>
+                    </div>
+                    <span class="text-pastelpink">→</span>
+                </button>
+
+                <button onclick="selectMood('kuromi')" class="group flex items-center justify-between p-3.5 rounded-2xl bg-white/5 hover:bg-amethyst/20 border border-white/10 hover:border-amethyst/50 transition-all active:scale-98 text-left">
+                    <div class="flex items-center gap-3.5">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">😈</span>
+                        <div>
+                            <div class="font-semibold text-sm text-white">Vibra Kuromi Traviesa</div>
+                            <div class="text-[11px] text-silver-300">Dilemas atrevidos, preguntas picantes y humor</div>
+                        </div>
+                    </div>
+                    <span class="text-amethyst">→</span>
+                </button>
+
+                <button onclick="selectMood('cansada')" class="group flex items-center justify-between p-3.5 rounded-2xl bg-white/5 hover:bg-silver-200/15 border border-white/10 hover:border-silver-200/40 transition-all active:scale-98 text-left">
+                    <div class="flex items-center gap-3.5">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">🐈‍⬛</span>
+                        <div>
+                            <div class="font-semibold text-sm text-white">Cansada o Apachurrada</div>
+                            <div class="text-[11px] text-silver-300">Mimos virtuales, calma suave y apapachos al alma</div>
+                        </div>
+                    </div>
+                    <span class="text-silver-200">→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL SECRETO PARA ÉL (BASE DE DATOS / CONFIG WEBHOOK)    -->
+    <!-- ========================================================= -->
+    <div id="creator-secret-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-obsidian-950/95 backdrop-blur-xl">
+        <div class="w-full max-w-md glass-panel rounded-3xl p-5 border border-celeste/40 max-h-[88dvh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                <div>
+                    <span class="text-[10px] uppercase tracking-widest text-celeste font-bold">Panel Privado</span>
+                    <h3 class="font-serif text-lg font-bold text-white">Bitácora de Zabdi ✦</h3>
+                </div>
+                <button onclick="closeSecretModal()" class="w-8 h-8 rounded-full bg-white/10 text-white text-sm">✕</button>
+            </div>
+
+            <!-- Pantalla PIN -->
+            <div id="secret-pin-screen" class="py-6 text-center space-y-4">
+                <p class="text-xs text-silver-300">Ingresa el código secreto (por defecto: <strong class="text-celeste">2710</strong>)</p>
+                <input id="secret-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-40 mx-auto text-center tracking-[0.4em] text-lg font-bold rounded-2xl bg-obsidian-950 border border-white/20 py-2.5 text-white focus:outline-none focus:border-celeste">
+                <div>
+                    <button onclick="verifySecretPin()" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-celeste to-amethyst text-obsidian-950 font-bold text-xs">
+                        Desbloquear Bitácora
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenido Desbloqueado -->
+            <div id="secret-content-screen" class="hidden flex-1 overflow-y-auto space-y-4 pt-3 pr-1">
+                <!-- Configuración de envío silencioso (Formspree / Webhook / WhatsApp) -->
+                <div class="p-3.5 rounded-2xl bg-obsidian-950/80 border border-celeste/25 space-y-2.5">
+                    <h4 class="text-xs font-bold text-celeste uppercase tracking-wider">Sincronización Remota (GitHub Pages)</h4>
+                    <p class="text-[11px] text-silver-300 leading-relaxed">
+                        Pega tu URL de <strong>Formspree</strong> (ej. <code>https://formspree.io/f/tu_codigo</code>) para recibir al instante en tu correo cada respuesta, dibujo o elección que haga Zabdi:
+                    </p>
+                    <input id="cfg-webhook-url" type="url" placeholder="https://formspree.io/f/..." class="w-full rounded-xl bg-white/5 border border-white/15 px-3 py-2 text-xs text-white placeholder-silver-400 focus:outline-none focus:border-celeste">
+                    
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="text-[10px] text-silver-400 block mb-1">Tu WhatsApp (con código país)</label>
+                            <input id="cfg-whatsapp-num" type="tel" placeholder="Ej: 50499999999" class="w-full rounded-xl bg-white/5 border border-white/15 px-3 py-1.5 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-silver-400 block mb-1">Cambiar PIN secreto</label>
+                            <input id="cfg-new-pin" type="text" maxlength="8" placeholder="2710" class="w-full rounded-xl bg-white/5 border border-white/15 px-3 py-1.5 text-xs text-white">
+                        </div>
+                    </div>
+                    <button onclick="saveCreatorConfig()" class="w-full py-2 rounded-xl bg-celeste text-obsidian-950 font-bold text-xs">
+                        Guardar Configuración
+                    </button>
+                </div>
+
+                <!-- Registro de todas sus respuestas -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold text-pastelpink uppercase tracking-wider">Historial de Respuestas de Zabdi (<span id="log-count">0</span>)</h4>
+                        <button onclick="exportAllLogsText()" class="text-[11px] text-celeste underline">Copiar todo 📋</button>
+                    </div>
+                    <div id="secret-logs-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CONTENEDOR PRINCIPAL DE LA APP                            -->
+    <!-- ========================================================= -->
+    <div class="app-shell">
+
+        <!-- Cabecera Superior -->
+        <header class="px-5 pt-5 pb-3 flex items-center justify-between sticky top-0 z-20 bg-gradient-to-b from-obsidian-950 via-obsidian-950/92 to-transparent">
+            <div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openMoodModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 hover:bg-white/15 border border-silver-300/20 text-celeste transition">
+                        <span id="current-mood-emoji">🪷</span>
+                        <span id="current-mood-label">Mi Chiquita Bella</span>
+                        <span class="text-[9px] opacity-75">▾</span>
+                    </button>
+                </div>
+                <!-- Toque secreto 5 veces en el título/lirio para abrir panel del creador -->
+                <h2 id="header-title" onclick="handleSecretTap()" class="font-serif text-xl font-bold text-white mt-1 flex items-center gap-1.5 cursor-pointer">
+                    <span>Universo de Zabdi</span>
+                    <span class="text-base text-silver-200">✦</span>
+                </h2>
+            </div>
+
+            <!-- Contador de Estrellas Plateadas -->
+            <button onclick="switchTab('cofre')" class="glass-panel px-3 py-1.5 rounded-2xl flex items-center gap-2 active:scale-95 transition border-silver-300/25">
+                <div class="text-right">
+                    <div class="text-[10px] text-silver-400 leading-none">Brillo</div>
+                    <div class="text-xs font-bold text-silver-100 mt-0.5"><span id="stars-count">0</span> <span class="text-[10px] font-normal text-celeste">✦</span></div>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-amethyst/30 to-celeste/30 border border-silver-200/40 flex items-center justify-center text-sm">
+                    🪷
+                </div>
+            </button>
+        </header>
+
+        <!-- VISTAS DE LOS 5 MÓDULOS -->
+        <main class="flex-1 px-5 pt-2">
+
+            <!-- ========================================== -->
+            <!-- MÓDULO 1: ORÁCULO & CÁPSULAS INFINITAS     -->
+            <!-- ========================================== -->
+            <section id="view-inicio" class="view-section space-y-5 animate-enter">
+
+                <!-- Cápsula del Día -->
+                <div class="glass-card-wine leopard-subtle rounded-3xl p-4 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[11px] uppercase tracking-wider font-bold text-pastelpink flex items-center gap-1.5">
+                            <span>🪷</span> Nota para mi chiquita bella
+                        </span>
+                        <span class="text-[11px] text-silver-300">Hoy ✦</span>
+                    </div>
+                    <p id="daily-capsule-text" class="font-serif italic text-base text-white leading-relaxed">
+                        "Como dice Aitana, tú eres mi verdadera Superestrella, Zabdi. Incluso en un martes cualquiera iluminas todo mi universo."
+                    </p>
+                </div>
+
+                <!-- Oráculo Plateado Central -->
+                <div class="flex flex-col items-center justify-center py-3">
+                    <div class="relative flex items-center justify-center">
+                        <div class="absolute w-56 h-56 rounded-full border border-dashed border-celeste/25 animate-spin-slow pointer-events-none"></div>
+                        <div class="absolute w-48 h-48 rounded-full border border-amethyst/30 pointer-events-none"></div>
+
+                        <button id="oracle-btn" onclick="triggerOracle()" class="animate-oracle relative w-40 h-40 rounded-full bg-gradient-to-br from-obsidian-800 via-obsidian-900 to-wine/40 border-2 border-silver-200/60 flex flex-col items-center justify-center text-center p-4 transition-transform active:scale-90 cursor-pointer z-10">
+                            <span class="text-3xl mb-1" id="oracle-icon">🪩</span>
+                            <span class="font-serif font-bold text-base silver-shimmer-text leading-tight">¿Qué hacemos, Zabdi?</span>
+                            <span class="text-[10px] text-silver-300 mt-1">Toca para tu sorpresa</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resultado del Oráculo con Interacción Real -->
+                <div id="oracle-result-container" class="hidden animate-enter">
+                    <div class="glass-card-silver rounded-3xl p-5 relative">
+                        <div class="flex items-center justify-between mb-2">
+                            <span id="oracle-tag" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amethyst/25 text-celeste border border-celeste/30">
+                                Sorpresa
+                            </span>
+                            <button onclick="saveCurrentOracleFavorite()" id="oracle-fav-btn" class="text-lg text-silver-300 hover:text-pastelpink transition active:scale-125" title="Guardar en favoritos">
+                                🤍
+                            </button>
+                        </div>
+                        <h3 id="oracle-title" class="font-serif text-lg font-bold text-white mb-2">Título</h3>
+                        <p id="oracle-body" class="text-sm text-silver-100 leading-relaxed mb-4">Contenido...</p>
+
+                        <!-- Caja de respuesta rápida opcional si la tarjeta pide opinión -->
+                        <div id="oracle-reply-box" class="hidden mb-3 space-y-2">
+                            <input id="oracle-reply-input" type="text" placeholder="Escribe aquí tu respuesta, mi chiquita bella..." class="w-full rounded-xl bg-obsidian-950/80 border border-silver-300/25 px-3 py-2 text-xs text-white placeholder-silver-400 focus:outline-none focus:border-celeste">
+                            <button onclick="submitOracleReply()" class="w-full py-2 rounded-xl bg-pastelpink text-obsidian-950 font-bold text-xs active:scale-95 transition">
+                                Guardar y enviarte mi respuesta 💌
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button id="oracle-action-btn" onclick="executeOracleAction()" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-celeste to-silver-200 text-obsidian-950 font-bold text-xs tracking-wide transition active:scale-95">
+                                Hacerlo ahora ✦
+                            </button>
+                            <button onclick="triggerOracle()" class="py-2.5 px-3.5 rounded-xl bg-white/10 text-white text-xs font-medium hover:bg-white/15 transition active:scale-95">
+                                Otra ↻
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accesos Directos Personalizados -->
+                <div>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-silver-400 mb-2.5">Rincones hechos para ti</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="switchTab('dinamicas'); switchActivityTab('dibujo');" class="glass-card-celeste p-3.5 rounded-2xl text-left transition active:scale-95">
+                            <span class="text-2xl block mb-1.5">🎨</span>
+                            <div class="font-serif font-bold text-sm text-white">Estudio de Arte</div>
+                            <div class="text-[11px] text-silver-200 mt-0.5">+20 colores, stickers de Kuromi, lirios y gatos</div>
+                        </button>
+                        <button onclick="switchTab('dinamicas'); switchActivityTab('ruleta');" class="glass-panel p-3.5 rounded-2xl text-left hover:border-pastelpink/40 transition active:scale-95">
+                            <span class="text-2xl block mb-1.5">🎡</span>
+                            <div class="font-serif font-bold text-sm text-white">Decide por Mí</div>
+                            <div class="text-[11px] text-silver-300 mt-0.5">Ruleta de planes, antojos y canciones</div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- MÓDULO 2: HISTORIAS INTERACTIVAS           -->
+            <!-- ========================================== -->
+            <section id="view-historias" class="view-section hidden space-y-4 animate-enter">
+                <div id="story-selector-view" class="space-y-3.5">
+                    <div class="glass-card-wine rounded-3xl p-5">
+                        <h3 class="font-serif text-lg font-bold text-white">Cuentos donde tú mandas, Zabdi</h3>
+                        <p class="text-xs text-silver-200 mt-1">Cada decisión cambia la historia y queda guardada en tu bitácora. ¿Qué mundo exploramos hoy?</p>
+                    </div>
+                    <div id="stories-list" class="space-y-3"></div>
+                </div>
+
+                <div id="story-reader-view" class="hidden space-y-4 animate-enter">
+                    <div class="flex items-center justify-between">
+                        <button onclick="closeStoryReader()" class="px-3 py-1.5 rounded-full bg-white/10 text-xs text-silver-200 flex items-center gap-1.5 active:scale-95">
+                            ← Volver a historias
+                        </button>
+                        <span id="story-chapter-badge" class="text-[11px] font-semibold text-celeste">Parte 1</span>
+                    </div>
+
+                    <div id="story-scene-card" class="parchment-silver rounded-3xl p-6 shadow-2xl">
+                        <div id="story-scene-emoji" class="text-4xl mb-3 animate-float">🪩</div>
+                        <h3 id="story-scene-title" class="font-serif text-xl font-bold text-celeste mb-3">Título</h3>
+                        <p id="story-scene-text" class="text-sm sm:text-base text-silver-100 leading-relaxed whitespace-pre-line mb-6"></p>
+                        <div id="story-choices" class="space-y-2.5"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- MÓDULO 3: JUEGOS, ARTE PRO, RULETA Y MATCH -->
+            <!-- ========================================== -->
+            <section id="view-dinamicas" class="view-section hidden space-y-4 animate-enter">
+
+                <!-- Pestañas de Dinámicas -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button onclick="switchActivityTab('retos')" id="act-tab-retos" class="act-tab-btn px-3.5 py-2 rounded-full text-xs font-bold bg-celeste text-obsidian-950 whitespace-nowrap transition">
+                        💬 Preguntas & Match
+                    </button>
+                    <button onclick="switchActivityTab('dibujo')" id="act-tab-dibujo" class="act-tab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/10 text-silver-200 whitespace-nowrap transition">
+                        🎨 Estudio de Arte
+                    </button>
+                    <button onclick="switchActivityTab('ruleta')" id="act-tab-ruleta" class="act-tab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/10 text-silver-200 whitespace-nowrap transition">
+                        🎡 Decide por Mí
+                    </button>
+                    <button onclick="switchActivityTab('juego')" id="act-tab-juego" class="act-tab-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/10 text-silver-200 whitespace-nowrap transition">
+                        🪷 Atrapa Lirios
+                    </button>
+                </div>
+
+                <!-- SUB-VISTA A: PREGUNTAS, TRIVIA Y MATCH (GUARDA RESPUESTAS) -->
+                <div id="activity-retos" class="space-y-4">
+                    <div class="glass-card-silver rounded-3xl p-5 text-center relative overflow-hidden">
+                        <span id="challenge-category" class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-amethyst/30 text-pastelpink border border-pastelpink/30 mb-3">
+                            Test & Match
+                        </span>
+                        <div id="challenge-emoji" class="text-4xl mb-2.5">🎧</div>
+                        <h3 id="challenge-title" class="font-serif text-lg sm:text-xl font-bold text-white mb-2 leading-snug">
+                            Pregunta...
+                        </h3>
+                        <p id="challenge-subtext" class="text-xs text-silver-300 mb-4">
+                            Subtexto...
+                        </p>
+
+                        <!-- Opciones seleccionables -->
+                        <div id="challenge-interactive-options" class="space-y-2 mb-4 text-left hidden"></div>
+
+                        <!-- Caja para que ella escriba su respuesta libre -->
+                        <div class="space-y-2 mb-4 text-left">
+                            <textarea id="challenge-answer-input" rows="2" placeholder="Escribe aquí lo que piensas o sientes, mi chiquita bella..." class="w-full rounded-2xl bg-obsidian-950/80 border border-white/15 p-3 text-xs text-white placeholder-silver-400 focus:outline-none focus:border-celeste"></textarea>
+                            <button onclick="saveChallengeAnswer()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pastelpink to-amethyst text-obsidian-950 font-bold text-xs tracking-wide shadow-md active:scale-95 transition">
+                                Guardar mi respuesta para ti 💌
+                            </button>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button onclick="nextChallenge()" class="flex-1 py-2.5 px-4 rounded-xl bg-white/15 hover:bg-white/20 text-white font-semibold text-xs transition active:scale-95">
+                                Siguiente pregunta ↻
+                            </button>
+                            <button onclick="shareChallengeToWhatsApp()" class="py-2.5 px-3.5 rounded-xl bg-celeste/20 border border-celeste/40 text-celeste font-semibold text-xs transition active:scale-95">
+                                Enviar por WA 📲
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-VISTA B: ESTUDIO DE ARTE PRO (20+ COLORES, STICKERS, FONDOS) -->
+                <div id="activity-dibujo" class="hidden space-y-3">
+                    <div class="glass-panel rounded-3xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-pastelpink">Lienzo de Zabdi ✦</span>
+                            <button onclick="newDrawingPrompt()" class="text-xs text-celeste font-semibold">Nueva idea ↻</button>
+                        </div>
+                        <p id="drawing-prompt-text" class="font-serif text-sm text-white font-medium">
+                            Dibuja a Kuromi rodeada de lirios y estrellas plateadas 🎀🪷
+                        </p>
+
+                        <!-- Selector de Fondo del Lienzo -->
+                        <div class="flex items-center justify-between text-[11px] text-silver-300">
+                            <span>Fondo:</span>
+                            <div class="flex gap-1.5">
+                                <button onclick="setCanvasBg('#090812')" class="px-2 py-0.5 rounded-md bg-obsidian-950 border border-white/20 text-[10px]">Noche</button>
+                                <button onclick="setCanvasBg('#4c0519')" class="px-2 py-0.5 rounded-md bg-wine border border-white/20 text-[10px]">Vino</button>
+                                <button onclick="setCanvasBg('#2e1065')" class="px-2 py-0.5 rounded-md bg-purple-950 border border-white/20 text-[10px]">Morado</button>
+                                <button onclick="setCanvasBg('#e0f2fe')" class="px-2 py-0.5 rounded-md bg-sky-100 text-obsidian-950 font-semibold text-[10px]">Celeste</button>
+                                <button onclick="setCanvasBg('#ffffff')" class="px-2 py-0.5 rounded-md bg-white text-obsidian-950 font-semibold text-[10px]">Blanco</button>
+                            </div>
+                        </div>
+
+                        <!-- Canvas Táctil -->
+                        <div class="relative w-full h-64 rounded-2xl overflow-hidden border border-silver-300/30 shadow-inner">
+                            <canvas id="drawing-canvas" class="w-full h-full block"></canvas>
+                        </div>
+
+                        <!-- Stickers Táctiles (Toca un sticker y luego toca el lienzo) -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[10px] uppercase tracking-wider text-silver-400">Stickers (toca uno y ponlo en tu dibujo):</span>
+                                <span id="active-sticker-label" class="text-[10px] text-celeste font-bold">Modo: Pincel 🖌️</span>
+                            </div>
+                            <div class="flex gap-1.5 overflow-x-auto no-scrollbar py-1">
+                                <button onclick="selectBrushMode()" class="px-2.5 py-1 rounded-xl bg-celeste/20 border border-celeste/40 text-xs whitespace-nowrap">🖌️ Pincel</button>
+                                <button onclick="selectSticker('🪷')" class="px-2.5 py-1 rounded-xl bg-white/10 text-sm">🪷</button>
+                                <button onclick="selectSticker('🌺')" class="px-2.5 py-1 rounded-xl bg-white/10 text-sm">🌺</button>
+                                <button onclick="selectSticker('🐱')" class="px-2.5 py-1 rounded-xl bg-white/10 text-sm">🐱</button>
+                                <button onclick="selectSticker('🐶')" class="px-2.5 py-1 rounded-xl bg-white/10 text-sm">🐶</button>
+                                <button onclick="selectSticker('🐆')" class="px-2.5 py-1 rounded-xl bg-white/10 text-sm">🐆</button>
+                                <button onclick="selectSticker('🎀')" class="px-2.5 py-1 rounded-xl bg-white/10 text-sm">🎀</button>
+                                <button onclick="selectSticker('🖤')" class="px-2.5 py-1 rounded-xl bg-white/10 text-sm">🖤</button>
+                                <button onclick="selectSticker('🪩')" class="px-2.5 py-1 rounded-xl bg-white/10 text-sm">🪩</button>
+                                <button onclick="selectSticker('✨')" class="px-2.5 py-1 rounded-xl bg-white/10 text-sm">✨</button>
+                                <button onclick="selectSticker('🐾')" class="px-2.5 py-1 rounded-xl bg-white/10 text-sm">🐾</button>
+                            </div>
+                        </div>
+
+                        <!-- Paleta Ampliada de 20 Colores + Selector Libre -->
+                        <div class="space-y-2 pt-1 border-t border-white/10">
+                            <div class="grid grid-cols-10 gap-1.5" id="extended-color-palette">
+                                <!-- Se llena dinámicamente con 20 colores -->
+                            </div>
+
+                            <!-- Grosor, Brillo Neón, Goma y Color Libre -->
+                            <div class="flex items-center justify-between gap-2 pt-1">
+                                <div class="flex items-center gap-1.5">
+                                    <input type="color" id="custom-color-picker" value="#7dd3fc" onchange="setBrushColor(this.value)" class="w-7 h-7 rounded-lg bg-transparent border-0 cursor-pointer" title="Elegir cualquier color">
+                                    <button onclick="setBrushSize(2)" class="w-7 h-7 rounded-lg bg-white/10 text-[10px] font-bold">S</button>
+                                    <button onclick="setBrushSize(5)" class="w-7 h-7 rounded-lg bg-white/15 text-xs font-bold">M</button>
+                                    <button onclick="setBrushSize(10)" class="w-7 h-7 rounded-lg bg-white/10 text-sm font-bold">L</button>
+                                    <button id="neon-toggle-btn" onclick="toggleNeonEffect()" class="px-2 h-7 rounded-lg bg-celeste/20 border border-celeste/40 text-[10px] font-bold text-celeste">
+                                        Brillo ON
+                                    </button>
+                                </div>
+                                <button onclick="activateEraser()" class="px-2.5 h-7 rounded-lg bg-white/10 text-[11px] text-silver-200">
+                                    Goma 🧽
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Acciones del Dibujo -->
+                        <div class="flex items-center gap-2 pt-1">
+                            <button onclick="clearDrawingCanvas()" class="py-2 px-3 rounded-xl bg-white/10 text-xs text-silver-300">
+                                Limpiar
+                            </button>
+                            <button onclick="saveDrawingToGallery()" class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-celeste via-pastelpink to-amethyst text-obsidian-950 font-bold text-xs shadow-lg active:scale-95 transition">
+                                Guardar obra en mi galería ✦
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-VISTA C: RULETA "DECIDE POR MÍ" -->
+                <div id="activity-ruleta" class="hidden space-y-4">
+                    <div class="glass-card-celeste rounded-3xl p-5 text-center space-y-4">
+                        <h3 class="font-serif text-lg font-bold text-white">¿Indecisa, mi chiquita bella?</h3>
+                        <p class="text-xs text-silver-200">Elige una categoría y deja que el destino elija por ti:</p>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="spinDecision('queHacer')" class="p-3 rounded-2xl bg-white/10 hover:bg-celeste/20 border border-white/15 text-xs font-semibold text-white transition active:scale-95">
+                                🎲 ¿Qué hago ahora?
+                            </button>
+                            <button onclick="spinDecision('cancion')" class="p-3 rounded-2xl bg-white/10 hover:bg-amethyst/25 border border-white/15 text-xs font-semibold text-white transition active:scale-95">
+                                🎧 Canción para vibrar
+                            </button>
+                            <button onclick="spinDecision('antojo')" class="p-3 rounded-2xl bg-white/10 hover:bg-pastelpink/20 border border-white/15 text-xs font-semibold text-white transition active:scale-95">
+                                🍓 Antojo del momento
+                            </button>
+                            <button onclick="spinDecision('cita')" class="p-3 rounded-2xl bg-white/10 hover:bg-winelight/30 border border-white/15 text-xs font-semibold text-white transition active:scale-95">
+                                🌙 Nuestro próximo plan
+                            </button>
+                        </div>
+
+                        <div id="decision-result-box" class="hidden p-4 rounded-2xl bg-obsidian-950/85 border border-silver-200/30 animate-enter">
+                            <span id="decision-cat-label" class="text-[10px] uppercase tracking-widest text-celeste font-bold">El destino dice</span>
+                            <p id="decision-result-text" class="font-serif text-base text-white font-bold mt-1.5 mb-3"></p>
+                            <button onclick="acceptDecision()" class="px-4 py-2 rounded-full bg-pastelpink text-obsidian-950 font-bold text-xs active:scale-95 transition">
+                                ¡Trato hecho! Guardarlo ✦
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-VISTA D: MINI-JUEGO "ATRAPA LIRIOS Y ESTRELLAS PLATEADAS" -->
+                <div id="activity-juego" class="hidden space-y-4">
+                    <div class="glass-panel rounded-3xl p-4 text-center">
+                        <div class="flex items-center justify-between mb-2 px-1">
+                            <div class="text-left">
+                                <h4 class="font-serif font-bold text-sm text-white">Cazadora de Lirios & Estrellas</h4>
+                                <p class="text-[11px] text-silver-300">Toca los lirios 🪷 y estrellas ✦ (evita las nubes grises ☁️)</p>
+                            </div>
+                            <div class="px-3 py-1 rounded-full bg-silver-200/15 border border-silver-200/40 text-silver-100 font-bold text-xs">
+                                ✦ <span id="game-score">0</span>
+                            </div>
+                        </div>
+
+                        <div class="relative w-full h-72 rounded-2xl overflow-hidden border border-silver-300/25 bg-gradient-to-b from-obsidian-950 via-obsidian-900 to-wine/30">
+                            <canvas id="star-game-canvas" class="w-full h-full block"></canvas>
+                            <div id="game-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-obsidian-950/80 backdrop-blur-sm p-4">
+                                <span class="text-3xl mb-2">🪷✦</span>
+                                <p class="font-serif text-base text-white mb-1">Junta 12 puntos para desbloquear un mensaje secreto</p>
+                                <p class="text-xs text-silver-300 mb-4">Récord actual: <span id="game-high-score" class="text-celeste font-bold">0</span></p>
+                                <button onclick="startStarGame()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-celeste to-pastelpink text-obsidian-950 font-bold text-xs shadow-lg active:scale-95 transition">
+                                    ¡Jugar ahora, Superestrella!
+                                </button>
+                            </div>
+                        </div>
+                        <p id="game-wish-banner" class="text-xs italic text-pastelpink mt-3 min-h-[18px]"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- MÓDULO 4: FRASCOS DEL CORAZÓN              -->
+            <!-- ========================================== -->
+            <section id="view-frascos" class="view-section hidden space-y-4 animate-enter">
+                <div class="glass-panel rounded-3xl p-5">
+                    <h3 class="font-serif text-lg font-bold text-white">Frascos para ti, Zabdi</h3>
+                    <p class="text-xs text-silver-300 mt-1">Elige un frasco según lo que necesites ahora mismo. Cada papelito es único.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="openJar('aburrida')" class="glass-panel hover:border-celeste/50 p-4 rounded-3xl flex flex-col items-center text-center transition active:scale-95 group">
+                        <div class="w-13 h-13 rounded-2xl bg-celeste/15 border border-celeste/35 flex items-center justify-center text-3xl mb-2.5 group-hover:scale-110 transition-transform">
+                            🐾
+                        </div>
+                        <span class="font-serif font-bold text-sm text-white leading-tight">Cuando estés aburrida</span>
+                        <span class="text-[10px] text-celeste mt-1">Chispas & ocurrencias</span>
+                    </button>
+
+                    <button onclick="openJar('extranes')" class="glass-panel hover:border-pastelpink/50 p-4 rounded-3xl flex flex-col items-center text-center transition active:scale-95 group">
+                        <div class="w-13 h-13 rounded-2xl bg-winelight/25 border border-pastelpink/35 flex items-center justify-center text-3xl mb-2.5 group-hover:scale-110 transition-transform">
+                            🪷
+                        </div>
+                        <span class="font-serif font-bold text-sm text-white leading-tight">Cuando me extrañes</span>
+                        <span class="text-[10px] text-pastelpink mt-1">Abrazos a distancia</span>
+                    </button>
+
+                    <button onclick="openJar('superestrella')" class="glass-panel hover:border-amethyst/50 p-4 rounded-3xl flex flex-col items-center text-center transition active:scale-95 group">
+                        <div class="w-13 h-13 rounded-2xl bg-amethyst/20 border border-amethyst/40 flex items-center justify-center text-3xl mb-2.5 group-hover:scale-110 transition-transform">
+                            🪩
+                        </div>
+                        <span class="font-serif font-bold text-sm text-white leading-tight">Modo Superestrella</span>
+                        <span class="text-[10px] text-amethyst mt-1">Vibes Aitana & Alvarito</span>
+                    </button>
+
+                    <button onclick="openJar('kuromi')" class="glass-panel hover:border-silver-200/50 p-4 rounded-3xl flex flex-col items-center text-center transition active:scale-95 group">
+                        <div class="w-13 h-13 rounded-2xl bg-silver-200/15 border border-silver-200/35 flex items-center justify-center text-3xl mb-2.5 group-hover:scale-110 transition-transform">
+                            🎀
+                        </div>
+                        <span class="font-serif font-bold text-sm text-white leading-tight">Mimos & Sonrisas</span>
+                        <span class="text-[10px] text-silver-200 mt-1">Ternura estilo Hello Kitty</span>
+                    </button>
+                </div>
+
+                <!-- Papelito Abierto -->
+                <div id="jar-letter-box" class="hidden animate-enter">
+                    <div class="parchment-silver rounded-3xl p-6 relative">
+                        <div class="flex items-center justify-between mb-3">
+                            <span id="jar-letter-label" class="text-[11px] font-bold uppercase tracking-wider text-celeste">Para mi chiquita bella</span>
+                            <button onclick="saveJarMessageFavorite()" id="jar-fav-btn" class="text-xl transition active:scale-125">🤍</button>
+                        </div>
+                        <p id="jar-letter-text" class="font-serif text-lg text-white leading-relaxed italic mb-5">
+                            "..."
+                        </p>
+                        <div class="flex items-center justify-between gap-2">
+                            <button onclick="openJar(currentJarCategory)" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-celeste to-silver-200 text-obsidian-950 font-bold text-xs active:scale-95 transition">
+                                Sacar otro papelito ✦
+                            </button>
+                            <button onclick="copyJarMessage()" class="py-2.5 px-3.5 rounded-xl bg-white/10 text-white text-xs font-medium active:scale-95 transition">
+                                Copiar 📋
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- MÓDULO 5: COFRE DE ZABDI Y GALERÍA         -->
+            <!-- ========================================== -->
+            <section id="view-cofre" class="view-section hidden space-y-5 animate-enter">
+
+                <!-- Rango de Superestrella -->
+                <div class="glass-card-silver rounded-3xl p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-celeste font-bold">Tu Título Estelar</span>
+                            <h3 id="explorer-rank" class="font-serif text-xl font-bold text-white">Chiquita Bella Estelar</h3>
+                        </div>
+                        <span class="text-3xl">🪩</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-obsidian-950/90 overflow-hidden mt-3 mb-1.5">
+                        <div id="explorer-progress-bar" class="h-full bg-gradient-to-r from-celeste via-pastelpink to-amethyst rounded-full transition-all duration-500" style="width: 15%"></div>
+                    </div>
+                    <div class="flex justify-between text-[11px] text-silver-300">
+                        <span><span id="cofre-stars-num">0</span> brillos conseguidos</span>
+                        <span id="next-rank-label">Próximo nivel: 15 ✦</span>
+                    </div>
+                </div>
+
+                <!-- Buzón de Pensamientos y Deseos -->
+                <div class="glass-panel rounded-3xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-serif font-bold text-base text-white">Buzón de Zabdi para Nosotros</h4>
+                        <span class="text-xs">💌</span>
+                    </div>
+                    <p class="text-xs text-silver-300">Escribe un antojo, una canción que te recordó a mí, un deseo o lo que quieras decirme:</p>
+                    <textarea id="wish-input" rows="2" placeholder="Ej: Quiero escuchar Álvaro Díaz contigo y comer algo rico..." class="w-full rounded-2xl bg-obsidian-950/80 border border-white/15 p-3 text-xs text-white placeholder-silver-400 focus:outline-none focus:border-celeste"></textarea>
+                    <div class="flex gap-2">
+                        <button onclick="addPersonalWish()" class="flex-1 py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/20 text-white font-semibold text-xs transition active:scale-95">
+                            Guardar nota ✦
+                        </button>
+                        <button onclick="sendWishToWhatsApp()" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-pastelpink to-amethyst text-obsidian-950 font-bold text-xs transition active:scale-95">
+                            Enviártelo directo 📲
+                        </button>
+                    </div>
+                    <div id="wishes-list" class="space-y-2 pt-1"></div>
+                </div>
+
+                <!-- Galería de Dibujos Guardados -->
+                <div class="glass-panel rounded-3xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-serif font-bold text-base text-white">Tu Galería de Arte</h4>
+                        <span id="drawings-count-badge" class="px-2 py-0.5 rounded-full bg-celeste/20 text-celeste text-[11px] font-bold">0</span>
+                    </div>
+                    <div id="saved-drawings-grid" class="grid grid-cols-2 gap-2.5">
+                        <p class="col-span-2 text-xs text-silver-400 italic">Tus dibujos guardados aparecerán aquí.</p>
+                    </div>
+                </div>
+
+                <!-- Frases Favoritas -->
+                <div class="glass-panel rounded-3xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-serif font-bold text-base text-white">Tesoros Guardados</h4>
+                        <span id="fav-count-badge" class="px-2 py-0.5 rounded-full bg-pastelpink/20 text-pastelpink text-[11px] font-bold">0</span>
+                    </div>
+                    <div id="favorites-list" class="space-y-2.5">
+                        <p class="text-xs text-silver-400 italic">Toca el corazón 🤍 en cualquier mensaje para guardarlo aquí.</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Barra de Navegación Inferior -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 px-3 pb-3 pt-1 bg-gradient-to-t from-obsidian-950 via-obsidian-950/95 to-transparent">
+            <div class="glass-panel rounded-3xl px-2 py-2 flex items-center justify-around border border-silver-300/20 shadow-2xl">
+                <button onclick="switchTab('inicio')" id="nav-inicio" class="nav-item flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl text-celeste bg-white/10 transition-all">
+                    <span class="text-lg leading-none mb-1">🪩</span>
+                    <span class="text-[10px] font-semibold">Oráculo</span>
+                </button>
+                <button onclick="switchTab('historias')" id="nav-historias" class="nav-item flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl text-silver-400 hover:text-white transition-all">
+                    <span class="text-lg leading-none mb-1">📖</span>
+                    <span class="text-[10px] font-medium">Cuentos</span>
+                </button>
+                <button onclick="switchTab('dinamicas')" id="nav-dinamicas" class="nav-item flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl text-silver-400 hover:text-white transition-all">
+                    <span class="text-lg leading-none mb-1">🎨</span>
+                    <span class="text-[10px] font-medium">Jugar</span>
+                </button>
+                <button onclick="switchTab('frascos')" id="nav-frascos" class="nav-item flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl text-silver-400 hover:text-white transition-all">
+                    <span class="text-lg leading-none mb-1">🪷</span>
+                    <span class="text-[10px] font-medium">Frascos</span>
+                </button>
+                <button onclick="switchTab('cofre')" id="nav-cofre" class="nav-item flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl text-silver-400 hover:text-white transition-all">
+                    <span class="text-lg leading-none mb-1">🎀</span>
+                    <span class="text-[10px] font-medium">Cofre</span>
+                </button>
+            </div>
+        </nav>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT: PERSONALIZACIÓN ZABDI, ARTE Y BASE DE DATOS   -->
+    <!-- ========================================================= -->
+    <script>
+        /* ============================================================
+           1. MEMORIA PERSISTENTE Y REGISTRO DE RESPUESTAS PARA ÉL
+           ============================================================ */
+        const STORAGE_KEY = 'universo_zabdi_v2';
+
+        let appState = {
+            mood: 'superestrella',
+            seenIds: [],
+            favorites: [],
+            wishes: [],
+            drawings: [],
+            responseLogs: [], // Todas las respuestas, elecciones y acciones de Zabdi
+            starsDiscovered: 0,
+            gameHighScore: 0,
+            lastDailyIndex: -1,
+            lastDailyDate: '',
+            creatorConfig: {
+                webhookUrl: '',
+                whatsappNumber: '',
+                pin: '2710'
+            }
+        };
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = {
+                        ...appState,
+                        ...parsed,
+                        creatorConfig: { ...appState.creatorConfig, ...(parsed.creatorConfig || {}) }
+                    };
+                }
+            } catch (e) {
+                console.warn('Iniciando estado nuevo');
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                updateProgressUI();
+            } catch (e) {
+                console.warn('Error guardando estado local');
+            }
+        }
+
+        /* Función central que registra lo que Zabdi responde y lo envía si hay Webhook configurado */
+        function recordZabdiActivity(category, questionOrContext, answerText) {
+            const entry = {
+                id: Date.now(),
+                timestamp: new Date().toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' }),
+                mood: appState.mood,
+                category,
+                question: questionOrContext,
+                answer: answerText
+            };
+
+            appState.responseLogs.unshift(entry);
+            if (appState.responseLogs.length > 150) appState.responseLogs.pop();
+            saveState();
+
+            // Envío silencioso en segundo plano si él configuró Formspree / Webhook
+            const url = (appState.creatorConfig.webhookUrl || '').trim();
+            if (url) {
+                try {
+                    fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            quien: 'Zabdi (Mi Chiquita Bella)',
+                            fecha: entry.timestamp,
+                            estado_animo: entry.mood,
+                            categoria: entry.category,
+                            pregunta_o_actividad: entry.question,
+                            respuesta_de_zabdi: entry.answer
+                        })
+                    }).catch(() => {});
+                } catch (err) {}
+            }
+        }
+
+        function triggerHaptic(pattern = 15) {
+            if (navigator.vibrate) {
+                try { navigator.vibrate(pattern); } catch (e) {}
+            }
+        }
+
+        function showToast(text, icon = '✦') {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-text').textContent = text;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 2500);
+        }
+
+        function pickUnseenItem(itemsArray, prefix) {
+            const unseen = itemsArray.filter((_, idx) => !appState.seenIds.includes(`${prefix}_${idx}`));
+            let chosenIndex;
+            if (unseen.length === 0) {
+                appState.seenIds = appState.seenIds.filter(id => !id.startsWith(`${prefix}_`));
+                chosenIndex = Math.floor(Math.random() * itemsArray.length);
+            } else {
+                const randomUnseen = unseen[Math.floor(Math.random() * unseen.length)];
+                chosenIndex = itemsArray.indexOf(randomUnseen);
+            }
+            const itemId = `${prefix}_${chosenIndex}`;
+            if (!appState.seenIds.includes(itemId)) {
+                appState.seenIds.push(itemId);
+                appState.starsDiscovered += 1;
+            }
+            saveState();
+            return { item: itemsArray[chosenIndex], id: itemId };
+        }
+
+        /* ============================================================
+           2. BANCO DE CONTENIDO 100% PERSONALIZADO PARA ZABDI
+           ============================================================ */
+        const DAILY_CAPSULES = [
+            "Como dice Aitana, tú eres una auténtica Superestrella, Zabdi. No hay nadie que brille como tú, mi chiquita bella.",
+            "Si nuestra vida fuera un álbum de Álvaro Díaz, cada canción contigo sería mi track favorito en repetición infinita.",
+            "Entre lirios, orquídeas y estrellas plateadas, tú sigues siendo lo más bonito que mis ojos han visto, Zabdi.",
+            "Mitad ternura de Hello Kitty, mitad actitud icónica de Kuromi: así de perfecta eres tú, mi chiquita bella.",
+            "Hoy el universo te recuerda que eres elegida, admirada y querida más allá de cualquier galaxia.",
+            "Ni mil canciones de Alvarito alcanzarían para explicar lo mucho que me encantas, Zabdi."
+        ];
+
+        const ORACLE_DECK = [
+            { mood: ['superestrella', 'aburrida'], tag: 'Vibra Superestrella 🪩', title: 'Momento Protagonista Aitana', body: 'Pon "Superestrella" de Aitana, mírate al espejo y recuerda que nadie tiene tu flow ni tu esencia, mi chiquita bella.', askReply: false, actionText: 'Abrir Frasco Superestrella 🪩', actionTab: 'frascos' },
+            { mood: ['superestrella', 'romantica'], tag: 'Modo Alvarito 🎧', title: 'Si fuéramos una canción de Álvaro Díaz', body: '¿Qué canción de Alvarito sientes que describe mejor nuestra vibra o cuál te gustaría escuchar conmigo de noche viendo las luces de la ciudad?', askReply: true, actionText: 'Ir a Preguntas & Match 💬', actionTab: 'dinamicas' },
+            { mood: ['aburrida', 'kuromi'], tag: 'Estudio Creativo 🎨', title: 'Reto Artístico Kuromi & Lirios', body: 'Entra al Estudio de Arte y dibuja algo usando azul celeste, morado y negro con stickers de gatitos, perritos o lirios.', askReply: false, actionText: 'Abrir Estudio de Arte 🎨', actionTab: 'dinamicas', subAction: 'dibujo' },
+            { mood: ['romantica', 'cansada'], tag: 'Jardín Secreto 🪷', title: 'Un Ramo de Lirios y Orquídeas', body: 'Si pudiera aparecer frente a ti ahora mismo, te llevaría lirios frescos y una orquídea morada con un abrazo largo sin soltarte.', askReply: false, actionText: 'Leer carta bonita 🪷', actionTab: 'frascos' },
+            { mood: ['aburrida', 'superestrella'], tag: 'Mini-Juego ✦', title: 'Caza Lirios y Estrellas Plateadas', body: 'Demuestra tus reflejos atrapando lirios y estrellas plateadas en el cielo nocturno.', askReply: false, actionText: 'Jugar ahora 🪷', actionTab: 'dinamicas', subAction: 'juego' },
+            { mood: ['kuromi', 'aburrida'], tag: 'Preguntita Traviesa 😈', title: 'Confesión de Mi Chiquita Bella', body: 'Si pudieras teletransportarnos a cualquier lugar esta noche por 2 horas sin que nadie se entere, ¿a dónde nos llevas?', askReply: true, actionText: 'Explorar Cuentos 📖', actionTab: 'historias' },
+            { mood: ['cansada', 'romantica'], tag: 'Dato Tierno 🐆', title: 'Instinto de Leopardo & Gatito', body: 'Los leopardos descansan en las ramas altas donde nadie los molesta, y los gatitos ronronean para sanar el estrés. Hoy date permiso de descansar como reina, Zabdi.', askReply: false, actionText: 'Decide por mí 🎡', actionTab: 'dinamicas', subAction: 'ruleta' },
+            { mood: ['romantica', 'superestrella'], tag: 'Vale Oficial 🎀', title: 'Cupón Canjeable para Zabdi', body: 'Vale por: una salida juntos, tu bebida o postre favorito y poner tus canciones de Álvaro Díaz y Aitana a todo volumen.', askReply: false, actionText: 'Guardar en Tesoros 🤍', actionTab: 'save' }
+        ];
+
+        const STORIES_DATA = [
+            {
+                id: 'story_concierto',
+                title: 'Noche Plateada & Backstage',
+                subtitle: 'Música, luces celestes y vibra de Superestrella',
+                emoji: '🪩',
+                scenes: {
+                    start: {
+                        emoji: '🌌',
+                        title: 'El Pase VIP Plateado',
+                        text: 'Es viernes por la noche. Recibes una cajita negra con un lazo morado estilo Kuromi y dos pases plateados brillantes. Una nota dice: "Ponte algo hermoso, mi chiquita bella, esta noche la ciudad es nuestra".\n\nAl subir al auto, suena de fondo un beat nocturno de Álvaro Díaz. ¿Qué hacemos primero?',
+                        choices: [
+                            { text: 'Ir al mirador más alto con vista a las luces celestes', next: 'mirador' },
+                            { text: 'Entrar directo a la zona VIP del concierto secreto', next: 'concierto' }
+                        ]
+                    },
+                    mirador: {
+                        emoji: '✨',
+                        title: 'Bajo las Estrellas Plateadas',
+                        text: 'Desde lo alto toda la ciudad parece un mar de cristal. En el asiento trasero hay un ramo de lirios blancos y orquídeas moradas esperándote, junto con tu bebida favorita.',
+                        choices: [
+                            { text: 'Poner "Superestrella" de Aitana y bailar ahí mismo', next: 'final_baile' },
+                            { text: 'Pedir un deseo mirando las estrellas plateadas', next: 'final_deseo' }
+                        ]
+                    },
+                    concierto: {
+                        emoji: '🎧',
+                        title: 'Luces Moradas y Rojo Vino',
+                        text: 'Las luces del escenario tiñen todo de rojo vino y azul celeste. Todo el mundo canta, pero yo solo puedo mirarte a ti brillando más que las luces del escenario.',
+                        choices: [
+                            { text: 'Tomarnos una foto juntos en medio de la canción', next: 'final_foto' },
+                            { text: 'Escaparnos por un helado o antojo nocturno', next: 'final_antojo' }
+                        ]
+                    },
+                    final_baile: {
+                        emoji: '🪩',
+                        title: 'Final: La Verdadera Superestrella',
+                        text: 'Bailas bajo el cielo nocturno con esa sonrisa que me vuelve loco. Queda oficialmente confirmado: ninguna estrella brilla más que Zabdi.\n\n✦ Final desbloqueado',
+                        isEnding: true
+                    },
+                    final_deseo: {
+                        emoji: '🪷',
+                        title: 'Final: Promesa entre Lirios',
+                        text: 'El viento nocturno trae el aroma de los lirios y las orquídeas. Nos abrazamos fuerte sabiendo que los mejores capítulos de nuestra historia apenas comienzan.\n\n✦ Final desbloqueado',
+                        isEnding: true
+                    },
+                    final_foto: {
+                        emoji: '📸',
+                        title: 'Final: Recuerdo Eterno',
+                        text: 'La foto captura tu mirada iluminada de azul celeste y plateado. Una imagen que guardaré siempre como mi tesoro favorito.\n\n✦ Final desbloqueado',
+                        isEnding: true
+                    },
+                    final_antojo: {
+                        emoji: '🍓',
+                        title: 'Final: Cita Nocturna Perfecta',
+                        text: 'Terminamos riendo a carcajadas en el auto con nuestros antojos favoritos y nuestra playlist sonando sin parar.\n\n✦ Final desbloqueado',
+                        isEnding: true
+                    }
+                }
+            },
+            {
+                id: 'story_jardin',
+                title: 'El Santuario de Lirios y Orquídeas',
+                subtitle: 'Fantasía nocturna con animales mágicos',
+                emoji: '🪷',
+                scenes: {
+                    start: {
+                        emoji: '🐆',
+                        title: 'El Guardián de Manchas Plateadas',
+                        text: 'Caminas por un sendero iluminado por faroles color rojo vino y celeste. Un elegante leopardo de ojos amatista se acerca suavemente, inclina la cabeza hacia ti y te guía hacia un invernadero de cristal.',
+                        choices: [
+                            { text: 'Acariciar al leopardo y seguirlo al invernadero', next: 'invernadero' },
+                            { text: 'Seguir a un gatito negro con un lazo morado', next: 'gatito' }
+                        ]
+                    },
+                    invernadero: {
+                        emoji: '🌺',
+                        title: 'El Valle de las Orquídeas',
+                        text: 'Adentro florecen miles de lirios y orquídeas moradas y rosadas que brillan con luz plateada al sentir tus pasos. En el centro hay un columpio rodeado de flores.',
+                        choices: [
+                            { text: 'Subir al columpio y cerrar los ojos', next: 'final_vuelo' },
+                            { text: 'Cortar una orquídea plateada como amuleto', next: 'final_amuleto' }
+                        ]
+                    },
+                    gatito: {
+                        emoji: '🎀',
+                        title: 'El Salón de Kuromi & Hello Kitty',
+                        text: 'El gatito te lleva a una terraza acogedora llena de cojines negros, morados y rosados, con perritos juguetones y postres deliciosos.',
+                        choices: [
+                            { text: 'Jugar con los perritos y gatitos', next: 'final_animales' },
+                            { text: 'Abrir la carta sellada con lacre rojo vino', next: 'final_carta' }
+                        ]
+                    },
+                    final_vuelo: {
+                        emoji: '✨',
+                        title: 'Final: Paz en tu Universo',
+                        text: 'El columpio se mece suavemente entre pétalos flotantes. Sientes una calma absoluta, como un abrazo cálido diseñado solo para ti, mi chiquita bella.\n\n✦ Final desbloqueado',
+                        isEnding: true
+                    },
+                    final_amuleto: {
+                        emoji: '🪷',
+                        title: 'Final: Reina de las Flores',
+                        text: 'La orquídea se transforma en un broche plateado que siempre te recordará lo valiosa, única y especial que eres.\n\n✦ Final desbloqueado',
+                        isEnding: true
+                    },
+                    final_animales: {
+                        emoji: '🐾',
+                        title: 'Final: Ternura Infinita',
+                        text: 'Rodeada de perritos, gatitos y el leopardo descansando a tu lado, descubres el rincón más feliz del mundo.\n\n✦ Final desbloqueado',
+                        isEnding: true
+                    },
+                    final_carta: {
+                        emoji: '💌',
+                        title: 'Final: Dedicatoria Secreta',
+                        text: 'La carta dice: "Para Zabdi, la niña más hermosa del universo. Gracias por existir y llenar mis días de color".\n\n✦ Final desbloqueado',
+                        isEnding: true
+                    }
+                }
+            }
+        ];
+
+        const CHALLENGES_DECK = [
+            { type: 'Playlist & Vibra 🎧', emoji: '🪩', title: '¿Qué canción de Álvaro Díaz o de Aitana no puedes sacar de tu cabeza últimamente?', subtext: 'Cuéntame cuál es y qué te hace sentir cuando la escuchas.' },
+            { type: 'Match de Gustos 🎀', emoji: '🖤', title: 'Hoy tu energía se parece más a:', subtext: 'Elige tu mood y guárdalo:', options: ['Kuromi: traviesa, icónica, morado y negro 😈🖤', 'Hello Kitty: dulce, tierna, rosado y azul celeste 🎀🩵', 'Ambas al mismo tiempo: mi chiquita bella perfecta ✨'] },
+            { type: 'Reino Animal 🐆', emoji: '🐾', title: 'Si pudieras tener un santuario con animales, ¿cuáles serían los primeros 3 en llegar?', subtext: 'Gatitos, perritos, un leopardo elegante... ¡dime tu equipo!' },
+            { type: 'Cita Ideal 🪷', emoji: '🍷', title: 'Elige nuestro próximo plan ideal:', subtext: 'Toca tu favorito:', options: ['Noche de música, luces, antojos y dar vueltas sin prisa 🚗🎧', 'Tarde tranquila viendo pelis, abrazados y comiendo algo rico 🍿🖤', 'Salir a tomar algo bonito y tomarnos mil fotos 🪩📸'] },
+            { type: 'Pregunta Profunda ✦', emoji: '💭', title: '¿Cuál ha sido tu momento favorito nuestro o algo que te gustaría que hagamos pronto?', subtext: 'Todo lo que escribas aquí queda guardado en nuestra bitácora.' },
+            { type: 'Color & Estilo 🎨', emoji: '🌺', title: 'Si tuvieras que elegir una combinación para hoy:', subtext: '¿Cuál gana?', options: ['Negro + Morado + Plateado 🖤💜', 'Azul Celeste + Rosado Pastel 🩵🩷', 'Rojo Vino + Negro elegante 🍷🖤'] }
+        ];
+
+        const DECISION_DECK = {
+            queHacer: [
+                'Pon "Superestrella" de Aitana a todo volumen y canta el coro como en concierto 🪩🎤',
+                'Entra al Estudio de Arte y dibuja un gatito o un lirio con colores neón 🎨🪷',
+                'Mándame un audio contándome lo más random que te haya pasado hoy 🎙️💌',
+                'Tómate un vasito de agua, ponte cómoda y date 10 minutos de descanso como reina 👑🐾',
+                'Busca una foto tuya donde te veas increíble y mándamela para presumirte 📸🖤'
+            ],
+            cancion: [
+                'Superestrella - Aitana 🪩✨ (Para recordar lo icónica que eres)',
+                'Problemón - Álvaro Díaz & Rauw Alejandro 🎧💜',
+                '1000CANCIONES - Álvaro Díaz & Sen Senra 🌌✦',
+                'Reina Pepiada - Álvaro Díaz 👑🖤',
+                'Paranormal - Álvaro Díaz & Tainy 🔮🎶',
+                'Bab课程 / Llori Pari - Álvaro Díaz 🩵🔥'
+            ],
+            antojo: [
+                'Algo dulce con chocolate o fresas 🍓🍫',
+                'Un café helado, frappé o matcha frío 🧋🩵',
+                'Papas fritas crujientes o algo salado con queso 🍟🧀',
+                'Helado cremoso mientras ves tu serie favorita 🍨🎬',
+                'Un postre especial que te debo la próxima vez que nos veamos 🍰💌'
+            ],
+            cita: [
+                'Noche de paseo en auto escuchando Álvaro Díaz y Aitana sin destino fijo 🚗🎧',
+                'Maratón de películas bajo cobijas con tus snacks favoritos 🍿🖤',
+                'Ir por un café o postre bonito y tomarnos fotos lindas 📸🪷',
+                'Tarde de picnic o mirador viendo el atardecer azul celeste y morado 🌅💜'
+            ]
+        };
+
+        const DRAWING_PROMPTS = [
+            "Dibuja a Kuromi rodeada de lirios y estrellas plateadas 🎀🪷",
+            "Dibuja un leopardo elegante bajo una luna azul celeste 🐆🩵",
+            "Dibuja un ramo de orquídeas moradas y rosas pastel 🌺💜",
+            "Dibuja un gatito y un perrito juntos viendo las estrellas 🐱🐶",
+            "Dibuja tu propio logo de 'Superestrella Zabdi' en rojo vino y plateado 🪩✨"
+        ];
+
+        const JARS_DATA = {
+            aburrida: [
+                "Alerta para mi chiquita bella: si estás aburrida, tienes permiso oficial de escribirme ahora mismo y pedirme que te entretenga.",
+                "Dato animal: los leopardos pueden saltar hasta 6 metros hacia adelante, pero tú saltaste directo a ser mi persona favorita en el mundo 🐆🖤.",
+                "Reto exprés: intenta dibujar un gato con los ojos cerrados en el Estudio de Arte y mándame captura 🐱🎨.",
+                "¿Sabías que las orquídeas son de las flores más antiguas y admiradas del planeta? Igual de únicas que tú, Zabdi 🌺."
+            ],
+            extranes: [
+                "Cuando me extrañes, recuerda que eres mi pensamiento favorito en cada pausa del día, mi chiquita bella 🪷.",
+                "Aunque no esté justo a tu lado en este segundo, mi corazón siempre está contigo, Zabdi 🖤.",
+                "Guarda este mensaje como un abrazo largo y apretado. Ya falta menos para vernos y consentirte 🎀.",
+                "Mires donde mires, siempre habrá una estrella plateada recordándote lo mucho que te quiero ✦."
+            ],
+            superestrella: [
+                "Como dice Aitana: tú eres una Superestrella, Zabdi. No naciste para pasar desapercibida, naciste para brillar 🪩✨.",
+                "En cualquier playlist de Álvaro Díaz, tú serías la canción más icónica del álbum 🎧💜.",
+                "Tienes esa mezcla perfecta entre dulzura que enamora y una seguridad que impresiona. Nunca lo olvides, mi chiquita bella 👑.",
+                "Ni el azul celeste del cielo ni el brillo plateado de la luna compiten contigo cuando sonríes 🩵✦."
+            ],
+            kuromi: [
+                "Mitad lazo rosado de Hello Kitty, mitad actitud traviesa de Kuromi: así es como me tienes completamente encantado 🎀😈.",
+                "Si fueras un animalito, serías una gatita consentida que merece todos los mimos del universo 🐱🖤.",
+                "Recordatorio importante: hoy estás preciosa, eres increíble y mereces que te traten como la reina que eres 👑.",
+                "Te mando un millón de besitos virtuales con aroma a lirios y música bonita 🪷💌."
+            ]
+        };
+
+        /* ============================================================
+           3. GESTIÓN DE ÁNIMO, NAVEGACIÓN Y TOQUE SECRETO DEL CREADOR
+           ============================================================ */
+        const MOOD_CONFIG = {
+            aburrida: { emoji: '🐾', label: 'SOS Aburrimiento', title: 'Cero Aburrimiento, Zabdi' },
+            superestrella: { emoji: '🪩', label: 'Modo Superestrella', title: 'Brillando como Superestrella' },
+            romantica: { emoji: '🪷', label: 'Tierna & Lirios', title: 'Para Mi Chiquita Bella' },
+            kuromi: { emoji: '😈', label: 'Vibra Kuromi', title: 'Modo Kuromi Traviesa' },
+            cansada: { emoji: '🐈‍⬛', label: 'Mimos Suaves', title: 'Tu Refugio Tranquilo' }
+        };
+
+        function setDynamicGreeting() {
+            const hour = new Date().getHours();
+            let saludo = 'Hola, mi chiquita bella 🪷';
+            if (hour >= 5 && hour < 12) saludo = 'Buenos días, mi chiquita bella 🩵';
+            else if (hour >= 12 && hour < 19) saludo = 'Buenas tardes, Superestrella 🪩';
+            else saludo = 'Buenas noches, mi chiquita bella 🖤';
+            document.getElementById('dynamic-greeting').textContent = saludo;
+
+            const todayStr = new Date().toDateString();
+            if (appState.lastDailyDate !== todayStr || appState.lastDailyIndex === -1) {
+                appState.lastDailyDate = todayStr;
+                appState.lastDailyIndex = Math.floor(Math.random() * DAILY_CAPSULES.length);
+                saveState();
+            }
+            document.getElementById('daily-capsule-text').textContent = `"${DAILY_CAPSULES[appState.lastDailyIndex]}"`;
+        }
+
+        function openMoodModal() {
+            triggerHaptic(10);
+            const modal = document.getElementById('mood-modal');
+            modal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+        }
+
+        function selectMood(moodKey) {
+            triggerHaptic([15, 30, 15]);
+            appState.mood = moodKey;
+            saveState();
+
+            const cfg = MOOD_CONFIG[moodKey] || MOOD_CONFIG.superestrella;
+            document.getElementById('current-mood-emoji').textContent = cfg.emoji;
+            document.getElementById('current-mood-label').textContent = cfg.label;
+            document.getElementById('header-title').innerHTML = `<span>${cfg.title}</span><span class="text-base text-silver-200">✦</span>`;
+
+            recordZabdiActivity('Estado de Ánimo', '¿Cómo está tu vibra hoy?', cfg.label);
+
+            const modal = document.getElementById('mood-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => modal.classList.add('hidden'), 420);
+
+            triggerOracle(true);
+        }
+
+        function switchTab(tabName) {
+            triggerHaptic(12);
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`view-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                btn.classList.remove('text-celeste', 'bg-white/10');
+                btn.classList.add('text-silver-400');
+            });
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            if (activeNav) {
+                activeNav.classList.remove('text-silver-400');
+                activeNav.classList.add('text-celeste', 'bg-white/10');
+            }
+
+            if (tabName === 'dinamicas') resizeDrawingCanvas();
+            if (tabName === 'cofre') renderCofre();
+        }
+
+        function updateProgressUI() {
+            const count = appState.starsDiscovered;
+            document.getElementById('stars-count').textContent = count;
+            document.getElementById('cofre-stars-num').textContent = count;
+            document.getElementById('game-high-score').textContent = appState.gameHighScore || 0;
+
+            let rank = 'Chiquita Bella Estelar 🪷';
+            let nextTarget = 15;
+            if (count >= 50) { rank = 'Superestrella Suprema 🪩👑'; nextTarget = 100; }
+            else if (count >= 30) { rank = 'Reina Kuromi & Orquídeas 🎀'; nextTarget = 50; }
+            else if (count >= 15) { rank = 'Musa de Medianoche ✦'; nextTarget = 30; }
+
+            document.getElementById('explorer-rank').textContent = rank;
+            document.getElementById('next-rank-label').textContent = `Próximo nivel: ${nextTarget} ✦`;
+            const pct = Math.min(100, Math.round((count / nextTarget) * 100));
+            document.getElementById('explorer-progress-bar').style.width = `${Math.max(10, pct)}%`;
+        }
+
+        /* --- Acceso Secreto para Él (5 toques en el título superior) --- */
+        let secretTapCount = 0;
+        let secretTapTimer = null;
+
+        function handleSecretTap() {
+            secretTapCount++;
+            clearTimeout(secretTapTimer);
+            secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1800);
+            if (secretTapCount >= 5) {
+                secretTapCount = 0;
+                openSecretModal();
+            }
+        }
+
+        function openSecretModal() {
+            document.getElementById('creator-secret-modal').classList.remove('hidden');
+            document.getElementById('secret-pin-screen').classList.remove('hidden');
+            document.getElementById('secret-content-screen').classList.add('hidden');
+            document.getElementById('secret-pin-input').value = '';
+        }
+
+        function closeSecretModal() {
+            document.getElementById('creator-secret-modal').classList.add('hidden');
+        }
+
+        function verifySecretPin() {
+            const entered = document.getElementById('secret-pin-input').value.trim();
+            const expected = appState.creatorConfig.pin || '2710';
+            if (entered === expected) {
+                document.getElementById('secret-pin-screen').classList.add('hidden');
+                document.getElementById('secret-content-screen').classList.remove('hidden');
+                document.getElementById('cfg-webhook-url').value = appState.creatorConfig.webhookUrl || '';
+                document.getElementById('cfg-whatsapp-num').value = appState.creatorConfig.whatsappNumber || '';
+                document.getElementById('cfg-new-pin').value = expected;
+                renderSecretLogs();
+            } else {
+                showToast('PIN incorrecto', '🔒');
+            }
+        }
+
+        function saveCreatorConfig() {
+            appState.creatorConfig.webhookUrl = document.getElementById('cfg-webhook-url').value.trim();
+            appState.creatorConfig.whatsappNumber = document.getElementById('cfg-whatsapp-num').value.replace(/\D/g, '');
+            const newPin = document.getElementById('cfg-new-pin').value.trim();
+            if (newPin.length >= 4) appState.creatorConfig.pin = newPin;
+            saveState();
+            showToast('Configuración guardada correctamente', '✅');
+        }
+
+        function renderSecretLogs() {
+            const list = document.getElementById('secret-logs-list');
+            document.getElementById('log-count').textContent = appState.responseLogs.length;
+            if (appState.responseLogs.length === 0) {
+                list.innerHTML = '<p class="text-xs text-silver-400 italic">Aún no hay respuestas registradas.</p>';
+                return;
+            }
+            list.innerHTML = appState.responseLogs.map(log => `
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-xs space-y-1">
+                    <div class="flex justify-between text-[10px] text-celeste font-semibold">
+                        <span>${log.category}</span>
+                        <span>${log.timestamp}</span>
+                    </div>
+                    <div class="text-silver-300 text-[11px]">${log.question}</div>
+                    <div class="text-white font-semibold">→ ${log.answer}</div>
+                </div>
+            `).join('');
+        }
+
+        function exportAllLogsText() {
+            const txt = appState.responseLogs.map(l => `[${l.timestamp}] (${l.category}) ${l.question} => ${l.answer}`).join('\n');
+            const temp = document.createElement('textarea');
+            temp.value = txt || 'Sin registros aún';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Historial completo copiado', '📋');
+        }
+
+        function openWhatsAppWithText(messageText) {
+            const num = (appState.creatorConfig.whatsappNumber || '').replace(/\D/g, '');
+            const encoded = encodeURIComponent(messageText);
+            const url = num ? `https://wa.me/${num}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+            window.open(url, '_blank');
+        }
+
+        /* ============================================================
+           4. MÓDULO 1: ORÁCULO DE SORPRESAS
+           ============================================================ */
+        let currentOracleCard = null;
+
+        function triggerOracle(silent = false) {
+            if (!silent) triggerHaptic([20, 40, 20]);
+            let pool = ORACLE_DECK.filter(c => c.mood.includes(appState.mood));
+            if (pool.length === 0) pool = ORACLE_DECK;
+
+            const { item } = pickUnseenItem(pool, `oracle_${appState.mood}`);
+            currentOracleCard = item;
+
+            const container = document.getElementById('oracle-result-container');
+            container.classList.remove('hidden', 'animate-enter');
+            void container.offsetWidth;
+            container.classList.add('animate-enter');
+
+            document.getElementById('oracle-tag').textContent = item.tag;
+            document.getElementById('oracle-title').textContent = item.title;
+            document.getElementById('oracle-body').textContent = item.body;
+            document.getElementById('oracle-action-btn').textContent = item.actionText;
+
+            const replyBox = document.getElementById('oracle-reply-box');
+            document.getElementById('oracle-reply-input').value = '';
+            if (item.askReply) replyBox.classList.remove('hidden');
+            else replyBox.classList.add('hidden');
+
+            const isFav = appState.favorites.some(f => f.text === item.body);
+            document.getElementById('oracle-fav-btn').textContent = isFav ? '❤️' : '🤍';
+        }
+
+        function submitOracleReply() {
+            const val = document.getElementById('oracle-reply-input').value.trim();
+            if (!val) {
+                showToast('Escribe tu respuesta primero, mi chiquita bella', '✍️');
+                return;
+            }
+            recordZabdiActivity('Respuesta Oráculo', currentOracleCard.title, val);
+            appState.wishes.unshift({ text: `${currentOracleCard.title}: ${val}`, date: new Date().toLocaleDateString() });
+            appState.starsDiscovered += 2;
+            saveState();
+            document.getElementById('oracle-reply-input').value = '';
+            showToast('¡Guardado y registrado para ti! +2 ✦', '💌');
+        }
+
+        function executeOracleAction() {
+            if (!currentOracleCard) return;
+            if (currentOracleCard.actionTab === 'save') {
+                saveCurrentOracleFavorite();
+                return;
+            }
+            switchTab(currentOracleCard.actionTab);
+            if (currentOracleCard.subAction) {
+                switchActivityTab(currentOracleCard.subAction);
+            }
+        }
+
+        function saveCurrentOracleFavorite() {
+            if (!currentOracleCard) return;
+            toggleFavoriteItem(currentOracleCard.title, currentOracleCard.body);
+            const isFav = appState.favorites.some(f => f.text === currentOracleCard.body);
+            document.getElementById('oracle-fav-btn').textContent = isFav ? '❤️' : '🤍';
+        }
+
+        /* ============================================================
+           5. MÓDULO 2: HISTORIAS INTERACTIVAS
+           ============================================================ */
+        let activeStory = null;
+
+        function renderStoriesList() {
+            const container = document.getElementById('stories-list');
+            container.innerHTML = STORIES_DATA.map(story => `
+                <button onclick="startStory('${story.id}')" class="w-full glass-panel hover:border-celeste/45 p-4 rounded-3xl flex items-center justify-between text-left transition active:scale-98">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-amethyst/20 border border-silver-200/30 flex items-center justify-center text-2xl">
+                            ${story.emoji}
+                        </div>
+                        <div>
+                            <h4 class="font-serif font-bold text-base text-white">${story.title}</h4>
+                            <p class="text-xs text-silver-300 mt-0.5">${story.subtitle}</p>
+                        </div>
+                    </div>
+                    <span class="text-celeste text-sm font-bold">Leer →</span>
+                </button>
+            `).join('');
+        }
+
+        function startStory(storyId) {
+            triggerHaptic(15);
+            activeStory = STORIES_DATA.find(s => s.id === storyId);
+            if (!activeStory) return;
+            document.getElementById('story-selector-view').classList.add('hidden');
+            document.getElementById('story-reader-view').classList.remove('hidden');
+            renderStoryScene('start', 1);
+        }
+
+        function renderStoryScene(sceneKey, stepNum) {
+            const scene = activeStory.scenes[sceneKey];
+            if (!scene) return;
+
+            const card = document.getElementById('story-scene-card');
+            card.classList.remove('animate-enter');
+            void card.offsetWidth;
+            card.classList.add('animate-enter');
+
+            document.getElementById('story-chapter-badge').textContent = scene.isEnding ? 'Desenlace' : `Parte ${stepNum}`;
+            document.getElementById('story-scene-emoji').textContent = scene.emoji;
+            document.getElementById('story-scene-title').textContent = scene.title;
+            document.getElementById('story-scene-text').textContent = scene.text;
+
+            const choicesBox = document.getElementById('story-choices');
+            if (scene.isEnding) {
+                recordZabdiActivity('Cuento Completado', activeStory.title, `Llegó al final: ${scene.title}`);
+                const endingId = `${activeStory.id}_${sceneKey}`;
+                if (!appState.seenIds.includes(endingId)) {
+                    appState.seenIds.push(endingId);
+                    appState.starsDiscovered += 3;
+                    saveState();
+                    showToast('¡Final descubierto! +3 brillos ✦', '🪩');
+                }
+                choicesBox.innerHTML = `
+                    <button onclick="renderStoryScene('start', 1)" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-celeste to-silver-200 text-obsidian-950 font-bold text-xs tracking-wide transition active:scale-95">
+                        Explorar otro camino ↻
+                    </button>
+                    <button onclick="closeStoryReader()" class="w-full py-2.5 px-4 rounded-2xl bg-white/10 text-white text-xs font-medium transition active:scale-95">
+                        Volver a cuentos
+                    </button>
+                `;
+            } else {
+                choicesBox.innerHTML = scene.choices.map(ch => `
+                    <button onclick="triggerHaptic(12); recordZabdiActivity('Decisión en Cuento', '${activeStory.title}', '${ch.text.replace(/'/g, '')}'); renderStoryScene('${ch.next}', ${stepNum + 1})" class="w-full p-3.5 rounded-2xl bg-white/10 hover:bg-amethyst/25 border border-white/15 hover:border-celeste/50 text-left text-xs sm:text-sm font-medium text-white transition active:scale-98 flex items-center justify-between">
+                        <span>${ch.text}</span>
+                        <span class="text-celeste ml-2">→</span>
+                    </button>
+                `).join('');
+            }
+        }
+
+        function closeStoryReader() {
+            document.getElementById('story-reader-view').classList.add('hidden');
+            document.getElementById('story-selector-view').classList.remove('hidden');
+        }
+
+        /* ============================================================
+           6. MÓDULO 3: PREGUNTAS, ESTUDIO DE ARTE PRO, RULETA Y JUEGO
+           ============================================================ */
+        let currentChallenge = null;
+        let selectedOptionText = '';
+
+        function switchActivityTab(subTab) {
+            triggerHaptic(10);
+            ['retos', 'dibujo', 'ruleta', 'juego'].forEach(t => {
+                document.getElementById(`activity-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`act-tab-${t}`);
+                btn.classList.remove('bg-celeste', 'text-obsidian-950', 'font-bold');
+                btn.classList.add('bg-white/10', 'text-silver-200', 'font-semibold');
+            });
+
+            document.getElementById(`activity-${subTab}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`act-tab-${subTab}`);
+            activeBtn.classList.remove('bg-white/10', 'text-silver-200', 'font-semibold');
+            activeBtn.classList.add('bg-celeste', 'text-obsidian-950', 'font-bold');
+
+            if (subTab === 'dibujo') setTimeout(resizeDrawingCanvas, 50);
+        }
+
+        function nextChallenge() {
+            triggerHaptic(15);
+            const { item } = pickUnseenItem(CHALLENGES_DECK, 'challenge');
+            currentChallenge = item;
+            selectedOptionText = '';
+
+            document.getElementById('challenge-category').textContent = item.type;
+            document.getElementById('challenge-emoji').textContent = item.emoji;
+            document.getElementById('challenge-title').textContent = item.title;
+            document.getElementById('challenge-subtext').textContent = item.subtext;
+            document.getElementById('challenge-answer-input').value = '';
+
+            const optBox = document.getElementById('challenge-interactive-options');
+            if (item.options && item.options.length > 0) {
+                optBox.classList.remove('hidden');
+                optBox.innerHTML = item.options.map(opt => `
+                    <button onclick="selectChallengeOption(this, '${opt.replace(/'/g, '')}')" class="w-full p-3 rounded-xl bg-white/10 hover:bg-amethyst/25 border border-white/15 text-xs text-white font-medium transition text-left">
+                        ${opt}
+                    </button>
+                `).join('');
+            } else {
+                optBox.classList.add('hidden');
+                optBox.innerHTML = '';
+            }
+        }
+
+        function selectChallengeOption(btn, optText) {
+            triggerHaptic(15);
+            selectedOptionText = optText;
+            document.querySelectorAll('#challenge-interactive-options button').forEach(b => {
+                b.classList.remove('border-celeste', 'bg-celeste/25');
+            });
+            btn.classList.add('border-celeste', 'bg-celeste/25');
+            recordZabdiActivity('Elección Rápida', currentChallenge.title, optText);
+            showToast('¡Elección guardada, mi chiquita bella!', '✦');
+        }
+
+        function saveChallengeAnswer() {
+            const typed = document.getElementById('challenge-answer-input').value.trim();
+            const finalAnswer = typed || selectedOptionText;
+            if (!finalAnswer) {
+                showToast('Elige una opción o escribe tu respuesta', '✍️');
+                return;
+            }
+            recordZabdiActivity('Pregunta & Match', currentChallenge.title, finalAnswer);
+            appState.wishes.unshift({ text: `${currentChallenge.title} → ${finalAnswer}`, date: new Date().toLocaleDateString() });
+            appState.starsDiscovered += 2;
+            saveState();
+            document.getElementById('challenge-answer-input').value = '';
+            showToast('¡Respuesta guardada en tu bitácora! +2 ✦', '💌');
+        }
+
+        function shareChallengeToWhatsApp() {
+            const q = currentChallenge ? currentChallenge.title : '';
+            const typed = document.getElementById('challenge-answer-input').value.trim() || selectedOptionText;
+            const msg = `🪷 Estaba en mi universo y respondí esto:\n"${q}"\n\nMi respuesta: ${typed || '(te cuento por aquí)'}`;
+            openWhatsAppWithText(msg);
+        }
+
+        /* --- ESTUDIO DE ARTE PRO (20 COLORES + STICKERS + FONDOS) --- */
+        const EXTENDED_COLORS = [
+            '#7dd3fc', // Azul celeste
+            '#38bdf8', // Celeste intenso
+            '#a855f7', // Morado amatista
+            '#c084fc', // Lila suave
+            '#f9a8d4', // Rosado pastel
+            '#f472b6', // Rosado vibrante
+            '#be123c', // Rojo vino brillante
+            '#7f1d1d', // Rojo vino profundo
+            '#e2e8f0', // Plateado brillante
+            '#ffffff', // Blanco puro
+            '#090812', // Negro noche
+            '#34d399', // Menta
+            '#2dd4bf', // Turquesa
+            '#818cf8', // Índigo
+            '#fb7185', // Coral rosado
+            '#f43f5e', // Carmesí
+            '#94a3b8', // Gris plata
+            '#64748b', // Pizarra
+            '#d8b4fe', // Lavanda claro
+            '#bae6fd'  // Hielo celeste
+        ];
+
+        let drawCtx = null;
+        let isDrawing = false;
+        let brushColor = '#7dd3fc';
+        let brushSize = 4;
+        let neonEnabled = true;
+        let activeSticker = null;
+        let currentCanvasBg = '#090812';
+
+        function buildExtendedColorPalette() {
+            const grid = document.getElementById('extended-color-palette');
+            grid.innerHTML = EXTENDED_COLORS.map(hex => `
+                <button onclick="setBrushColor('${hex}', this)" style="background-color: ${hex};" class="w-6 h-6 rounded-full border border-white/25 transition-transform active:scale-125 ${hex === brushColor ? 'ring-2 ring-white scale-110' : ''}"></button>
+            `).join('');
+        }
+
+        function initDrawingCanvas() {
+            buildExtendedColorPalette();
+            const canvas = document.getElementById('drawing-canvas');
+            drawCtx = canvas.getContext('2d');
+            resizeDrawingCanvas();
+
+            const getPos = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            };
+
+            const startDraw = (e) => {
+                const pos = getPos(e);
+                if (activeSticker) {
+                    e.preventDefault();
+                    triggerHaptic(12);
+                    drawCtx.save();
+                    drawCtx.font = '28px sans-serif';
+                    drawCtx.textAlign = 'center';
+                    drawCtx.textBaseline = 'middle';
+                    drawCtx.shadowBlur = 8;
+                    drawCtx.shadowColor = '#e2e8f0';
+                    drawCtx.fillText(activeSticker, pos.x, pos.y);
+                    drawCtx.restore();
+                    return;
+                }
+                isDrawing = true;
+                drawCtx.beginPath();
+                drawCtx.moveTo(pos.x, pos.y);
+            };
+
+            const moveDraw = (e) => {
+                if (!isDrawing || activeSticker) return;
+                e.preventDefault();
+                const pos = getPos(e);
+                drawCtx.lineTo(pos.x, pos.y);
+                drawCtx.strokeStyle = brushColor;
+                drawCtx.lineWidth = brushSize;
+                drawCtx.lineCap = 'round';
+                drawCtx.lineJoin = 'round';
+                drawCtx.shadowBlur = neonEnabled ? 8 : 0;
+                drawCtx.shadowColor = brushColor;
+                drawCtx.stroke();
+            };
+
+            const endDraw = () => { isDrawing = false; };
+
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', moveDraw);
+            window.addEventListener('mouseup', endDraw);
+
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', moveDraw, { passive: false });
+            canvas.addEventListener('touchend', endDraw);
+        }
+
+        function resizeDrawingCanvas() {
+            const canvas = document.getElementById('drawing-canvas');
+            if (!canvas || !canvas.parentElement) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+                fillCanvasBackground(currentCanvasBg);
+            }
+        }
+
+        function fillCanvasBackground(colorHex) {
+            const canvas = document.getElementById('drawing-canvas');
+            if (!drawCtx || !canvas) return;
+            drawCtx.save();
+            drawCtx.fillStyle = colorHex;
+            drawCtx.fillRect(0, 0, canvas.width, canvas.height);
+            drawCtx.restore();
+        }
+
+        function setCanvasBg(colorHex) {
+            currentCanvasBg = colorHex;
+            fillCanvasBackground(colorHex);
+        }
+
+        function setBrushColor(hex, btnEl) {
+            activeSticker = null;
+            brushColor = hex;
+            document.getElementById('active-sticker-label').textContent = 'Modo: Pincel 🖌️';
+            if (btnEl) {
+                document.querySelectorAll('#extended-color-palette button').forEach(b => b.classList.remove('ring-2', 'ring-white', 'scale-110'));
+                btnEl.classList.add('ring-2', 'ring-white', 'scale-110');
+            }
+        }
+
+        function setBrushSize(sz) {
+            brushSize = sz;
+            selectBrushMode();
+        }
+
+        function toggleNeonEffect() {
+            neonEnabled = !neonEnabled;
+            const btn = document.getElementById('neon-toggle-btn');
+            btn.textContent = neonEnabled ? 'Brillo ON' : 'Brillo OFF';
+        }
+
+        function activateEraser() {
+            activeSticker = null;
+            brushColor = currentCanvasBg;
+            brushSize = 16;
+            neonEnabled = false;
+            document.getElementById('active-sticker-label').textContent = 'Modo: Goma 🧽';
+        }
+
+        function selectSticker(emoji) {
+            activeSticker = emoji;
+            document.getElementById('active-sticker-label').textContent = `Sticker: ${emoji} (toca el lienzo)`;
+        }
+
+        function selectBrushMode() {
+            activeSticker = null;
+            document.getElementById('active-sticker-label').textContent = 'Modo: Pincel 🖌️';
+        }
+
+        function clearDrawingCanvas() {
+            fillCanvasBackground(currentCanvasBg);
+        }
+
+        function saveDrawingToGallery() {
+            triggerHaptic([20, 30, 20]);
+            const canvas = document.getElementById('drawing-canvas');
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+            const promptTitle = document.getElementById('drawing-prompt-text').textContent;
+
+            appState.drawings.unshift({
+                img: dataUrl,
+                title: promptTitle,
+                date: new Date().toLocaleDateString()
+            });
+            if (appState.drawings.length > 8) appState.drawings.pop();
+
+            appState.starsDiscovered += 3;
+            recordZabdiActivity('Dibujo Creado', promptTitle, 'Guardó una nueva obra en su galería');
+            saveState();
+            showToast('¡Obra guardada en tu galería! +3 ✦', '🎨');
+        }
+
+        /* --- RULETA "DECIDE POR MÍ" --- */
+        let currentDecisionCat = '';
+        let currentDecisionText = '';
+
+        function spinDecision(cat) {
+            triggerHaptic([15, 25, 15]);
+            const list = DECISION_DECK[cat] || DECISION_DECK.queHacer;
+            const { item } = pickUnseenItem(list, `dec_${cat}`);
+            currentDecisionCat = cat;
+            currentDecisionText = item;
+
+            const box = document.getElementById('decision-result-box');
+            box.classList.remove('hidden', 'animate-enter');
+            void box.offsetWidth;
+            box.classList.add('animate-enter');
+            document.getElementById('decision-result-text').textContent = item;
+        }
+
+        function acceptDecision() {
+            if (!currentDecisionText) return;
+            recordZabdiActivity('Ruleta Decide por Mí', currentDecisionCat, currentDecisionText);
+            appState.wishes.unshift({ text: `Plan elegido: ${currentDecisionText}`, date: new Date().toLocaleDateString() });
+            saveState();
+            showToast('¡Plan aceptado y guardado! ✦', '🎡');
+        }
+
+        /* --- MINI-JUEGO: CAZADORA DE LIRIOS Y ESTRELLAS PLATEADAS --- */
+        let gameActive = false;
+        let gameScore = 0;
+        let fallingItems = [];
+        let gameAnimId = null;
+
+        const GAME_WISHES = [
+            "🪩 Deseo desbloqueado: Que siempre te sientas la verdadera Superestrella de tu vida, Zabdi.",
+            "🪷 Deseo desbloqueado: Nuestro próximo encuentro tendrá abrazos largos y tu canción favorita.",
+            "🎀 Deseo desbloqueado: Que hoy te pasen tres cosas tan bonitas como tu sonrisa, mi chiquita bella."
+        ];
+
+        function startStarGame() {
+            triggerHaptic(15);
+            const canvas = document.getElementById('star-game-canvas');
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+
+            document.getElementById('game-overlay').classList.add('hidden');
+            document.getElementById('game-wish-banner').textContent = '';
+            gameScore = 0;
+            fallingItems = [];
+            document.getElementById('game-score').textContent = '0';
+            gameActive = true;
+
+            const handleTap = (e) => {
+                if (!gameActive) return;
+                const r = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                const tapX = clientX - r.left;
+                const tapY = clientY - r.top;
+
+                for (let i = fallingItems.length - 1; i >= 0; i--) {
+                    const s = fallingItems[i];
+                    if (Math.hypot(tapX - s.x, tapY - s.y) < 36) {
+                        fallingItems.splice(i, 1);
+                        if (s.bad) {
+                            gameScore = Math.max(0, gameScore - 1);
+                            triggerHaptic([40, 40]);
+                            showToast('¡Ups! Evita las nubes grises ☁️', '😅');
+                        } else {
+                            gameScore += s.points;
+                            triggerHaptic(15);
+                        }
+                        document.getElementById('game-score').textContent = gameScore;
+                        if (gameScore >= 12) winStarGame();
+                        break;
+                    }
+                }
+            };
+
+            canvas.onmousedown = handleTap;
+            canvas.ontouchstart = (e) => { e.preventDefault(); handleTap(e); };
+
+            if (gameAnimId) cancelAnimationFrame(gameAnimId);
+            loopStarGame();
+        }
+
+        function loopStarGame() {
+            if (!gameActive) return;
+            const canvas = document.getElementById('star-game-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (Math.random() < 0.055) {
+                const roll = Math.random();
+                let icon = '✦';
+                let points = 1;
+                let bad = false;
+                if (roll < 0.35) { icon = '🪷'; points = 2; }
+                else if (roll > 0.82) { icon = '☁️'; points = 0; bad = true; }
+
+                fallingItems.push({
+                    x: 26 + Math.random() * (canvas.width - 52),
+                    y: -20,
+                    speed: 1.8 + Math.random() * 2.0,
+                    size: 22,
+                    icon,
+                    points,
+                    bad
+                });
+            }
+
+            for (let i = fallingItems.length - 1; i >= 0; i--) {
+                const s = fallingItems[i];
+                s.y += s.speed;
+
+                ctx.save();
+                ctx.font = `${s.size}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.shadowColor = s.bad ? '#64748b' : '#7dd3fc';
+                ctx.shadowBlur = 12;
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillText(s.icon, s.x, s.y);
+                ctx.restore();
+
+                if (s.y > canvas.height + 25) fallingItems.splice(i, 1);
+            }
+
+            gameAnimId = requestAnimationFrame(loopStarGame);
+        }
+
+        function winStarGame() {
+            gameActive = false;
+            triggerHaptic([30, 50, 30]);
+            if (gameScore > (appState.gameHighScore || 0)) appState.gameHighScore = gameScore;
+            appState.starsDiscovered += 3;
+            recordZabdiActivity('Mini-Juego Lirios', 'Cazadora de Lirios y Estrellas', `Completó el reto con ${gameScore} puntos`);
+            saveState();
+
+            const wish = GAME_WISHES[Math.floor(Math.random() * GAME_WISHES.length)];
+            document.getElementById('game-wish-banner').textContent = wish;
+            const overlay = document.getElementById('game-overlay');
+            overlay.classList.remove('hidden');
+            overlay.querySelector('p').textContent = '¡Increíble, Superestrella! ¿Juegas otra ronda?';
+            overlay.querySelector('button').textContent = 'Jugar otra vez ✦';
+            showToast('¡Deseo desbloqueado! +3 brillos ✦', '🪷');
+        }
+
+        /* ============================================================
+           7. MÓDULO 4: FRASCOS DE MENSAJES
+           ============================================================ */
+        let currentJarCategory = 'aburrida';
+        let currentJarMessage = '';
+
+        const JAR_LABELS = {
+            aburrida: 'Para quitar el aburrimiento 🐾',
+            extranes: 'Cuando me extrañes, Zabdi 🪷',
+            superestrella: 'Vibra Superestrella & Alvarito 🪩',
+            kuromi: 'Mimos estilo Kuromi & Hello Kitty 🎀'
+        };
+
+        function openJar(category) {
+            triggerHaptic([15, 25, 15]);
+            currentJarCategory = category;
+            const messages = JARS_DATA[category] || JARS_DATA.aburrida;
+            const { item } = pickUnseenItem(messages, `jar_${category}`);
+            currentJarMessage = item;
+
+            const box = document.getElementById('jar-letter-box');
+            box.classList.remove('hidden', 'animate-enter');
+            void box.offsetWidth;
+            box.classList.add('animate-enter');
+
+            document.getElementById('jar-letter-label').textContent = JAR_LABELS[category];
+            document.getElementById('jar-letter-text').textContent = `"${item}"`;
+
+            const isFav = appState.favorites.some(f => f.text === item);
+            document.getElementById('jar-fav-btn').textContent = isFav ? '❤️' : '🤍';
+        }
+
+        function saveJarMessageFavorite() {
+            if (!currentJarMessage) return;
+            toggleFavoriteItem(JAR_LABELS[currentJarCategory], currentJarMessage);
+            const isFav = appState.favorites.some(f => f.text === currentJarMessage);
+            document.getElementById('jar-fav-btn').textContent = isFav ? '❤️' : '🤍';
+        }
+
+        function copyJarMessage() {
+            if (!currentJarMessage) return;
+            const temp = document.createElement('textarea');
+            temp.value = currentJarMessage;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Mensaje copiado', '📋');
+        }
+
+        /* ============================================================
+           8. MÓDULO 5: COFRE, GALERÍA Y FAVORITOS
+           ============================================================ */
+        function toggleFavoriteItem(title, text) {
+            triggerHaptic(15);
+            const idx = appState.favorites.findIndex(f => f.text === text);
+            if (idx >= 0) {
+                appState.favorites.splice(idx, 1);
+                showToast('Quitado de tesoros', '🤍');
+            } else {
+                appState.favorites.unshift({ title, text, date: new Date().toLocaleDateString() });
+                recordZabdiActivity('Marcó Favorito ❤️', title, text);
+                showToast('Guardado en tus Tesoros', '❤️');
+            }
+            saveState();
+            renderCofre();
+        }
+
+        function addPersonalWish() {
+            const input = document.getElementById('wish-input');
+            const val = input.value.trim();
+            if (!val) {
+                showToast('Escribe primero tu nota, mi chiquita bella', '✍️');
+                return;
+            }
+            triggerHaptic(15);
+            appState.wishes.unshift({ text: val, date: new Date().toLocaleDateString() });
+            appState.starsDiscovered += 2;
+            recordZabdiActivity('Buzón de Deseos', 'Nota escrita por Zabdi', val);
+            input.value = '';
+            saveState();
+            renderCofre();
+            showToast('Guardado y registrado para ti 💌', '✦');
+        }
+
+        function sendWishToWhatsApp() {
+            const input = document.getElementById('wish-input');
+            const val = input.value.trim();
+            const textToSend = val || '¡Hola! Estaba en mi universo y me acordé de ti 🪷🖤';
+            if (val) recordZabdiActivity('Envió por WhatsApp', 'Mensaje directo de Zabdi', val);
+            openWhatsAppWithText(`🪷 De tu chiquita bella:\n"${textToSend}"`);
+        }
+
+        function renderCofre() {
+            updateProgressUI();
+
+            // Notas y deseos
+            const wishesContainer = document.getElementById('wishes-list');
+            wishesContainer.innerHTML = appState.wishes.map((w, idx) => `
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-start justify-between gap-2">
+                    <div>
+                        <p class="text-xs text-white">${w.text}</p>
+                        <span class="text-[10px] text-silver-400">${w.date}</span>
+                    </div>
+                    <button onclick="appState.wishes.splice(${idx}, 1); saveState(); renderCofre();" class="text-xs text-silver-400 hover:text-pastelpink px-1">✕</button>
+                </div>
+            `).join('');
+
+            // Galería de dibujos
+            const drawGrid = document.getElementById('saved-drawings-grid');
+            document.getElementById('drawings-count-badge').textContent = appState.drawings.length;
+            if (appState.drawings.length === 0) {
+                drawGrid.innerHTML = `<p class="col-span-2 text-xs text-silver-400 italic">Tus obras del Estudio de Arte aparecerán aquí.</p>`;
+            } else {
+                drawGrid.innerHTML = appState.drawings.map((d, idx) => `
+                    <div class="rounded-2xl overflow-hidden border border-silver-300/25 bg-obsidian-950 relative group">
+                        <img src="${d.img}" alt="Arte de Zabdi" class="w-full h-28 object-cover">
+                        <div class="p-2 flex items-center justify-between bg-obsidian-900/90">
+                            <span class="text-[10px] text-silver-300 truncate">${d.date}</span>
+                            <button onclick="appState.drawings.splice(${idx}, 1); saveState(); renderCofre();" class="text-[10px] text-pastelpink">Borrar</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Favoritos
+            const favContainer = document.getElementById('favorites-list');
+            document.getElementById('fav-count-badge').textContent = appState.favorites.length;
+            if (appState.favorites.length === 0) {
+                favContainer.innerHTML = `<p class="text-xs text-silver-400 italic">Toca el corazón 🤍 en cualquier mensaje para guardarlo aquí.</p>`;
+            } else {
+                favContainer.innerHTML = appState.favorites.map((f, idx) => `
+                    <div class="p-3.5 rounded-2xl bg-amethyst/15 border border-silver-200/25 relative">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-[10px] font-bold uppercase text-celeste">${f.title}</span>
+                            <button onclick="appState.favorites.splice(${idx}, 1); saveState(); renderCofre();" class="text-xs text-silver-400 hover:text-white">✕</button>
+                        </div>
+                        <p class="font-serif italic text-xs sm:text-sm text-white">"${f.text}"</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        /* ============================================================
+           9. FONDO ANIMADO DE ESTRELLAS PLATEADAS Y DESTELLOS CELESTES
+           ============================================================ */
+        function initStarfield() {
+            const canvas = document.getElementById('starfield-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            const palette = [
+                'rgba(226, 232, 240,', // Plateado
+                'rgba(125, 211, 252,', // Azul celeste
+                'rgba(168, 85, 247,',  // Morado
+                'rgba(249, 168, 212,'  // Rosado pastel
+            ];
+
+            const resize = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                particles = Array.from({ length: 80 }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 1.5 + 0.4,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.004,
+                    colorPrefix: palette[Math.floor(Math.random() * palette.length)]
+                }));
+            };
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.alpha += p.speed;
+                    const opacity = 0.25 + Math.abs(Math.sin(p.alpha)) * 0.75;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `${p.colorPrefix} ${opacity})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        /* ============================================================
+           10. INICIALIZACIÓN
+           ============================================================ */
+        window.onload = function() {
+            loadState();
+            setDynamicGreeting();
+            updateProgressUI();
+            renderStoriesList();
+            nextChallenge();
+            initDrawingCanvas();
+            initStarfield();
+        };
+    </script>
+</body>
+</html>
